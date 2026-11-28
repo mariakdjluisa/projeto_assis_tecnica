@@ -1,0 +1,61 @@
+/* ESTILO DAS TELAS DE CATEGORIAS (listagem, formulários e detalhes)
+   Tudo fica dentro da classe .categorias, então só afeta as telas que usam <section class="categorias">.
+   Segue o mesmo padrão visual do crud.css (mesmas cores, tamanhos e espaçamentos).*/
+
+/* CAIXA DA TELA: centraliza o conteúdo e dá espaçamento */
+.categorias { max-width: 1000px; margin: 0 auto; padding: 24px; color: #ededec; }
+
+/* TÍTULO DA PÁGINA */
+.categorias h1 { font-size: 26px; font-weight: 600; margin-bottom: 16px; }
+
+/* MENSAGEM DE SUCESSO (session('sucesso')): faixa verde */
+.categorias .sucesso { background: #14532d; color: #bbf7d0; border: 1px solid #166534; border-radius: 6px; padding: 10px 14px; margin-bottom: 16px; font-size: 14px; }
+
+/* MENSAGEM DE ERRO (session('erro')): faixa vermelha. Ex.: tentar excluir um registro que tem vínculos */
+.categorias .aviso-erro { background: #450a0a; color: #fecaca; border: 1px solid #7f1d1d; border-radius: 6px; padding: 10px 14px; margin-bottom: 16px; font-size: 14px; }
+
+/* BARRA DE AÇÕES: onde fica o botão "Nova categoria" */
+.categorias .acoes-topo { margin-bottom: 16px; }
+
+/* BOTÕES (valem para <a class="btn"> e <button class="btn">) */
+.categorias .btn { display: inline-block; padding: 7px 14px; border: 1px solid #3e3e3a; border-radius: 6px; background: transparent; color: inherit; font-size: 14px; cursor: pointer; text-decoration: none; }
+.categorias .btn:hover { border-color: #a1a09a; }
+/* botão principal (Nova, Salvar): vermelho do tema */
+.categorias .btn-principal { background: #f53003; border-color: #f53003; color: #fff; }
+.categorias .btn-principal:hover { background: #d92a02; border-color: #d92a02; }
+/* botão de perigo (Excluir) */
+.categorias .btn-perigo { color: #fca5a5; border-color: #7f1d1d; }
+.categorias .btn-perigo:hover { background: #7f1d1d; border-color: #7f1d1d; color: #fff; }
+
+/* TABELA DA LISTAGEM */
+.categorias table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.categorias caption { text-align: left; color: #a1a09a; font-size: 13px; padding-bottom: 8px; }
+.categorias th { text-align: left; padding: 10px 12px; border-bottom: 2px solid #3e3e3a; font-weight: 600; }
+.categorias td { padding: 10px 12px; border-bottom: 1px solid #2a2a27; vertical-align: middle; }
+.categorias tbody tr:hover { background: #1f1f1d; }
+
+/* COLUNA "AÇÕES": botões lado a lado; o form do Excluir não quebra a linha */
+.categorias td.col-acoes { display: flex; gap: 8px; align-items: center; }
+.categorias td.col-acoes form { margin: 0; }
+
+/* LISTA VAZIA ("Nenhuma categoria cadastrada") */
+.categorias td.vazio { text-align: center; color: #a1a09a; padding: 24px; }
+
+/* FORMULÁRIOS (create/edit, campos no form.blade.php): campos empilhados */
+.categorias form .campo { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; max-width: 480px; }
+.categorias label { font-size: 14px; font-weight: 500; }
+.categorias input[type="text"], .categorias textarea {
+    padding: 8px 10px; border: 1px solid #3e3e3a; border-radius: 6px; background: #161615; color: inherit; font-size: 14px; font-family: inherit;
+}
+.categorias input:focus, .categorias textarea:focus { outline: none; border-color: #f53003; }
+
+/* ERROS DE VALIDAÇÃO (@error embaixo de cada campo) */
+.categorias .erro { color: #fca5a5; font-size: 13px; }
+
+/* DETALHES (show): lista de dados da categoria */
+.categorias dl { display: grid; grid-template-columns: 160px 1fr; gap: 8px 16px; margin-bottom: 20px; }
+.categorias dt { color: #a1a09a; }
+.categorias dd { margin: 0; }
+
+/* BOTÕES DO FORMULÁRIO (Salvar / Cancelar): lado a lado */
+.categorias .botoes-form { display: flex; gap: 8px; margin-top: 8px; }

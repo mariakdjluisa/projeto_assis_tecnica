@@ -16,7 +16,8 @@
             <dd>{{ $tipoServico->nome }}</dd>
 
             <dt>Valor base</dt>
-            <dd>{{ $tipoServico->valor_base }}</dd>
+            {{-- number_format: 2 casas depois da vírgula e ponto no milhar (ex.: R$ 1.234,56) --}}
+            <dd>R$ {{ number_format($tipoServico->valor_base, 2, ',', '.') }}</dd>
 
             <dt>Categoria</dt>
             {{-- categoria é o relacionamento belongsTo do Model; ?? cobre o caso sem categoria --}}

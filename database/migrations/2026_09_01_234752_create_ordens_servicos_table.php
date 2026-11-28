@@ -22,7 +22,7 @@ return new class extends Migration
             $table->date("data_conclusao")->nullable();
             $table->decimal("valor_orcado", 8,2)->nullable();
             $table->decimal("valor_final", 8,2)->nullable();
-            $table->text("observacoes");
+            $table->text("observacoes")->nullable();
             $table->foreignId("cliente_id")->constrained("clientes");
             $table->foreignId("tipo_equipamento_id")->constrained("tipos_equipamento");
             $table->foreignId("tipo_servico_id")->constrained("tipos_servico");

@@ -29,9 +29,12 @@
                 <input type="text" name="nome" id="nome" value="{{ old('nome') }}" required>
             </div>
 
+            {{-- VALOR: class="moeda" liga a máscara do public/js/moeda.js (formata 1.234,56 enquanto digita).
+                 É type="text" porque o type="number" não aceita vírgula nem ponto de milhar.
+                 required: a coluna valor_base não aceita vazio no banco --}}
             <div class="campo">
-                <label for="valor_base">Valor base</label>
-                <input type="number" step="0.01" name="valor_base" id="valor_base" value="{{ old('valor_base') }}">
+                <label for="valor_base">Valor base (R$)</label>
+                <input type="text" name="valor_base" id="valor_base" value="{{ old('valor_base') }}" required class="moeda" inputmode="numeric" placeholder="0,00" maxlength="10">
             </div>
 
             {{-- CATEGORIA (chave estrangeira): a lista vem do Controller ($categorias, tabela categoria).

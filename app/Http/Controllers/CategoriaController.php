@@ -83,6 +83,12 @@ class CategoriaController extends Controller
      */
     public function destroy(Categoria $categoria)
     {
+        // Não deixa excluir se a categoria tiver tipos de serviço (o banco bloquearia por causa da FK)
+        if ($categoria->tiposServico()->exists()) {
+            return redirect()->route('categorias.index')
+                ->with('erro', 'Não é possível excluir a categoria "' . $categoria->nome . '", pois existem tipos de serviço vinculados a ela.');
+        }
+
         $categoria->delete();
         return redirect()->route('categorias.index')
          ->with('sucesso', 'Categoria excluida com sucesso!');

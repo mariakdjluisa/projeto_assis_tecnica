@@ -23,6 +23,7 @@ class TecnicoController extends Controller
     // Salva o técnico enviado pelo formulário e volta para a listagem
     public function store(Request $request)
     {
+        $this->validarTelefone($request);
         Tecnico::create($request->all());
         return redirect()->route('tecnico.index');
     }
@@ -44,9 +45,22 @@ class TecnicoController extends Controller
     // Atualiza o técnico com os dados do formulário de edição
     public function update(Request $request, string $id)
     {
+        $this->validarTelefone($request);
         $tecnico = Tecnico::findOrFail($id);
         $tecnico->update($request->all());
         return redirect()->route('tecnico.index');
+    }
+
+    // Confere se o telefone tem DDD + 10 ou 11 números, ex.: (11) 91234-5678 ou 11912345678.
+    // Se estiver errado, volta para o formulário mostrando a mensagem na caixa vermelha
+    private function validarTelefone(Request $request)
+    {
+        $request->validate([
+            'telefone' => ['required', 'regex:/^\(?\d{2}\)? ?9?\d{4}-?\d{4}$/'],
+        ], [
+            'telefone.required' => 'Informe o telefone',
+            'telefone.regex' => 'Telefone inválido. Use DDD + número, ex.: (11) 91234-5678',
+        ]);
     }
 
     // Exclui o técnico

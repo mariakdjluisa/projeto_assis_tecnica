@@ -4,43 +4,74 @@ Ajuda da IA para fazer, pois queria fazer separado do welcome */
 /* RESET: tira as margens padrão do navegador e faz o tamanho das caixas incluir borda e espaçamento */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* CORPO DA PÁGINA: fonte, cores claras e centralização do conteúdo */
-body { font-family: "Instrument Sans", system-ui, sans-serif; background: #fdfdfc; color: #1b1b18; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 24px; }
+/* CORPO DA PÁGINA: fonte, cores claras e centralização do conteúdo.
+   min-height: 100vh + justify-content: center deixam tudo centralizado na altura da tela */
+body { font-family: "Instrument Sans", system-ui, sans-serif; background: #fdfdfc; color: #1b1b18; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px 24px; }
 
 /* LINKS: herdam a cor do texto e ficam sem sublinhado */
 a { color: inherit; text-decoration: none; }
 
-/* MENU DO TOPO: fica alinhado à direita, com os botões Log in / Register / Dashboard */
-.topo { width: 100%; max-width: 900px; display: flex; justify-content: flex-end; gap: 12px; margin-bottom: 24px; font-size: 14px; }
+/* MENU DO TOPO: logo à esquerda e botões à direita */
+.topo { width: 100%; max-width: 1000px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 14px; }
+.menu { display: flex; gap: 12px; }
 
-/* BOTÃO DO MENU: borda fina que escurece ao passar o mouse */
-.botao { padding: 6px 20px; border: 1px solid #19140035; border-radius: 4px; }
+/* LOGO: ícone vermelho do tema + nome do sistema */
+.logo { display: flex; align-items: center; gap: 8px; font-size: 20px; }
+.logo svg { width: 32px; height: 32px; color: #f53003; }
+.logo strong { color: #f53003; }
+
+/* BOTÕES: borda fina que escurece ao passar o mouse */
+.botao { display: inline-block; padding: 6px 20px; border: 1px solid #19140035; border-radius: 4px; }
 .botao:hover { border-color: #1915014a; }
+/* botão principal (Criar conta, Entrar no sistema, Acessar painel): vermelho do tema */
+.botao-principal { background: #f53003; border-color: #f53003; color: #fff; }
+.botao-principal:hover { background: #d92a02; border-color: #d92a02; }
+/* botão maior, usado na apresentação */
+.botao-grande { padding: 10px 24px; font-size: 15px; }
 
-/* CAIXA PRINCIPAL: onde ficam o título e os cards */
-main { width: 100%; max-width: 900px; background: #fff; border: 1px solid #e3e3e0; border-radius: 8px; padding: 40px; }
+/* CAIXA PRINCIPAL: onde ficam a apresentação, o passo a passo e os benefícios */
+main { width: 100%; max-width: 1000px; background: #fff; border: 1px solid #e3e3e0; border-radius: 8px; padding: 32px; }
 
-/* TÍTULO E DESCRIÇÃO do sistema */
-h1 { font-size: 28px; margin-bottom: 8px; }
-.descricao { color: #706f6c; margin-bottom: 32px; }
+/* DESTAQUE: apresentação (mais larga) e "Como funciona" lado a lado */
+.destaque { display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px; align-items: center; margin-bottom: 28px; }
 
-/* GRADE DOS CARDS: se ajusta ao tamanho da tela (de 1 a vários cards por linha) */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+/* APRESENTAÇÃO: etiqueta pequena, título grande, descrição e botões */
+.etiqueta { display: inline-block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #f53003; margin-bottom: 10px; }
+h1 { font-size: 30px; line-height: 1.2; margin-bottom: 12px; }
+.descricao { color: #706f6c; margin-bottom: 20px; line-height: 1.5; }
+.acoes { display: flex; gap: 12px; flex-wrap: wrap; }
 
-/* CARD DE CADA CRUD: a borda fica vermelha ao passar o mouse */
-.card { border: 1px solid #e3e3e0; border-radius: 8px; padding: 20px; }
-.card:hover { border-color: #f53003; }
-.card h2 { font-size: 16px; margin-bottom: 6px; }
-.card p { font-size: 13px; color: #706f6c; }
+/* COMO FUNCIONA: caixa com a lista numerada dos passos */
+.passos { border: 1px solid #e3e3e0; border-radius: 8px; padding: 20px; }
+.passos h2 { font-size: 16px; margin-bottom: 14px; }
+.passos ol { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.passos li { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+/* número do passo dentro de um círculo vermelho */
+.passos li span { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #f53003; color: #fff; font-weight: 600; font-size: 13px; flex-shrink: 0; }
+
+/* GRADE DOS BENEFÍCIOS: se ajusta ao tamanho da tela (de 1 a 3 por linha) */
+.beneficios { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+
+/* CARD DE CADA BENEFÍCIO: ícone vermelho, título e texto (não é link) */
+.beneficio { border: 1px solid #e3e3e0; border-radius: 8px; padding: 18px; }
+.beneficio svg { width: 26px; height: 26px; color: #f53003; margin-bottom: 10px; }
+.beneficio h2 { font-size: 16px; margin-bottom: 6px; }
+.beneficio p { font-size: 13px; color: #706f6c; line-height: 1.5; }
 
 /* RODAPÉ */
-footer { margin-top: 24px; font-size: 13px; color: #706f6c; text-align: center; }
+footer { margin-top: 16px; font-size: 13px; color: #706f6c; text-align: center; }
+
+/* TELA PEQUENA (celular): apresentação e "Como funciona" voltam a ficar um embaixo do outro */
+@media (max-width: 760px) {
+    .destaque { grid-template-columns: 1fr; }
+}
 
 /* MODO ESCURO: só troca as cores quando o computador está no tema escuro */
 @media (prefers-color-scheme: dark) {
     body { background: #0a0a0a; color: #ededec; }
     main { background: #161615; border-color: #3e3e3a; }
-    .card { border-color: #3e3e3a; }
+    .beneficio, .passos { border-color: #3e3e3a; }
     .botao { border-color: #3e3e3a; }
-    .descricao, .card p, footer { color: #a1a09a; }
+    .botao-principal { border-color: #f53003; }
+    .descricao, .beneficio p, footer { color: #a1a09a; }
 }

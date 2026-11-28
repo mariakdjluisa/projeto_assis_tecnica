@@ -27,10 +27,20 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
-    // 1° Nome da minha URI
-    // 2° É o nome da minha view
-    // Ele segue me ordem, então primeiro precisa estar logado para ter acesso ao dashboard
+    // Antes era Route::view('dashboard', 'dashboard'), que só exibia a view.
+    // Agora usa Route::get com uma função, porque o painel precisa contar os registros de cada cadastro
+    // (count() pergunta ao banco quantas linhas a tabela tem) e mandar esses números para a view.
+    // Ele segue em ordem, então primeiro precisa estar logado para ter acesso ao dashboard
+    Route::get('dashboard', function () {
+        return view('dashboard', [
+            'totalClientes' => \App\Models\Cliente::count(),
+            'totalCategorias' => \App\Models\Categoria::count(),
+            'totalTiposServico' => \App\Models\TipoServico::count(),
+            'totalTiposEquipamento' => \App\Models\TipoEquipamento::count(),
+            'totalOrdensServico' => \App\Models\OrdemServico::count(),
+            'totalTecnicos' => \App\Models\Tecnico::count(),
+        ]);
+    })->name('dashboard');
 });
 
 require __DIR__.'/settings.php';
