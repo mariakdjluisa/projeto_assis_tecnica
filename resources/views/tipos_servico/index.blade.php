@@ -11,6 +11,11 @@
             <p class="sucesso" role="status">{{ session('sucesso') }}</p>
         @endif
 
+        {{-- Mensagem de erro, se existir (faixa vermelha no CSS). Ex.: tentar excluir um registro que tem vínculos --}}
+        @if (session('erro'))
+            <p class="aviso-erro" role="alert">{{ session('erro') }}</p>
+        @endif
+
         {{-- Link para o formulário de cadastro (rota tipo-servico.create), com cara de botão --}}
         <div class="acoes-topo">
             <a href="{{ route('tipo-servico.create') }}" class="btn btn-principal">+ Novo tipo de serviço</a>
@@ -33,7 +38,8 @@
                     <tr>
                         <td>{{ $tipoServico->id }}</td>
                         <td>{{ $tipoServico->nome }}</td>
-                        <td>{{ $tipoServico->valor_base }}</td>
+                        {{-- number_format: 2 casas depois da vírgula e ponto no milhar (ex.: R$ 1.234,56) --}}
+                        <td>R$ {{ number_format($tipoServico->valor_base, 2, ',', '.') }}</td>
                         {{-- categoria é o relacionamento belongsTo do Model TipoServico; ?? cobre o caso sem categoria --}}
                         <td>{{ $tipoServico->categoria->nome ?? 'Sem categoria' }}</td>
                         <td class="col-acoes">

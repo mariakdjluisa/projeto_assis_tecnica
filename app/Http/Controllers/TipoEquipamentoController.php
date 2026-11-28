@@ -67,7 +67,15 @@ class TipoEquipamentoController extends Controller
     public function destroy(string $id)
     {
         $tipoEquipamento = TipoEquipamento::findOrFail($id);
+
+        // Não deixa excluir se o tipo de equipamento estiver em ordens de serviço (o banco bloquearia por causa da FK)
+        if ($tipoEquipamento->ordensServico()->exists()) {
+            return redirect()->route('tipo-equipamento.index')
+                ->with('erro', 'Não é possível excluir o tipo de equipamento "' . $tipoEquipamento->nome . '", pois existem ordens de serviço vinculadas a ele.');
+        }
+
         $tipoEquipamento->delete();
-        return redirect()->route('tipo-equipamento.index');
+        return redirect()->route('tipo-equipamento.index')
+            ->with('sucesso', 'Tipo de equipamento excluído com sucesso!');
     }
 }

@@ -14,4 +14,10 @@ class TipoServico extends Model
     {
         return $this->belongsTo(Categoria::class);
     }
+
+    // Um tipo de serviço pode estar em várias ordens de serviço (FK tipo_servico_id)
+    public function ordensServico()
+    {
+        return $this->hasMany(OrdemServico::class);
+    }
 }

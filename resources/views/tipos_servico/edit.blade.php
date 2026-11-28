@@ -30,9 +30,11 @@
                 <input type="text" name="nome" id="nome" value="{{ old('nome', $tipoServico->nome) }}" required>
             </div>
 
+            {{-- VALOR: class="moeda" liga a máscara do public/js/moeda.js (formata 1.234,56 enquanto digita).
+                 number_format(valor, 2, ',', '.') mostra o valor do banco (350.00) no formato brasileiro (350,00) --}}
             <div class="campo">
-                <label for="valor_base">Valor base</label>
-                <input type="number" step="0.01" name="valor_base" id="valor_base" value="{{ old('valor_base', $tipoServico->valor_base) }}">
+                <label for="valor_base">Valor base (R$)</label>
+                <input type="text" name="valor_base" id="valor_base" value="{{ old('valor_base', $tipoServico->valor_base !== null ? number_format($tipoServico->valor_base, 2, ',', '.') : '') }}" required class="moeda" inputmode="numeric" placeholder="0,00" maxlength="10">
             </div>
 
             {{-- CATEGORIA (chave estrangeira): lista vinda do Controller ($categorias, tabela categoria).

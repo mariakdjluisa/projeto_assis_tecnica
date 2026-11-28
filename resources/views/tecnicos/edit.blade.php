@@ -31,8 +31,10 @@
             </div>
 
             <div class="campo">
+                {{-- type="tel" + pattern: o navegador só aceita telefone com DDD e 10 ou 11 números,
+                     ex.: (11) 91234-5678 ou 11912345678. maxlength="15" impede digitar números a mais --}}
                 <label for="telefone">Telefone</label>
-                <input type="text" name="telefone" id="telefone" value="{{ old('telefone', $tecnico->telefone) }}" required>
+                <input type="tel" name="telefone" id="telefone" value="{{ old('telefone', $tecnico->telefone) }}" required placeholder="(11) 91234-5678" maxlength="15" pattern="\(?[0-9]{2}\)? ?9?[0-9]{4}-?[0-9]{4}" title="Informe o telefone com DDD, ex.: (11) 91234-5678">
             </div>
 
             <div class="campo">

@@ -6,6 +6,14 @@
         {{-- ESTILO DOS CRUDs: carrega public/css/crud.css em todas as telas internas do sistema.
              asset() gera a URL a partir da pasta public. --}}
         <link rel="stylesheet" href="{{ asset('css/crud.css') }}">
+
+        {{-- CSS ESPECÍFICO DE CADA TELA: as views podem mandar o próprio CSS pra cá com @push('styles')
+             (ex.: as telas de Clientes mandam o public/css/clientes.css) --}}
+        @stack('styles')
+
+        {{-- MÁSCARA DE DINHEIRO: public/js/moeda.js formata os campos class="moeda" como 1.234,56 enquanto digita.
+             defer = só roda depois que a página carregou --}}
+        <script src="{{ asset('js/moeda.js') }}" defer></script>
     </head>
     <body class="min-h-screen bg-white dark:bg-zinc-800">
         <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">

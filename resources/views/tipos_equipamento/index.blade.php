@@ -11,6 +11,11 @@
             <p class="sucesso" role="status">{{ session('sucesso') }}</p>
         @endif
 
+        {{-- Mensagem de erro, se existir (faixa vermelha no CSS). Ex.: tentar excluir um registro que tem vínculos --}}
+        @if (session('erro'))
+            <p class="aviso-erro" role="alert">{{ session('erro') }}</p>
+        @endif
+
         {{-- Link para o formulário de cadastro (rota tipo-equipamento.create), com cara de botão --}}
         <div class="acoes-topo">
             <a href="{{ route('tipo-equipamento.create') }}" class="btn btn-principal">+ Novo tipo de equipamento</a>

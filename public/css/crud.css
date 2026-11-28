@@ -1,7 +1,5 @@
 /* ESTILO DOS CRUDs (listagens, formulários e detalhes)
-   Arquivo: public/css/crud.css
-   Tudo fica dentro da classe .crud, então só afeta as telas que usam <section class="crud">.
-   O layout do sistema é escuro (html.dark), por isso as cores base são escuras e o claro é a exceção. */
+   Tudo fica dentro da classe .crud, então só afeta as telas que usam <section class="crud">.*/
 
 /* CAIXA DO CRUD: centraliza o conteúdo e dá espaçamento */
 .crud { max-width: 1000px; margin: 0 auto; padding: 24px; color: #ededec; }
@@ -11,6 +9,9 @@
 
 /* MENSAGEM DE SUCESSO (session('sucesso')): faixa verde */
 .crud .sucesso { background: #14532d; color: #bbf7d0; border: 1px solid #166534; border-radius: 6px; padding: 10px 14px; margin-bottom: 16px; font-size: 14px; }
+
+/* MENSAGEM DE ERRO (session('erro')): faixa vermelha. Ex.: tentar excluir um registro que tem vínculos */
+.crud .aviso-erro { background: #450a0a; color: #fecaca; border: 1px solid #7f1d1d; border-radius: 6px; padding: 10px 14px; margin-bottom: 16px; font-size: 14px; }
 
 /* BARRA DE AÇÕES: onde fica o botão "Novo ..." */
 .crud .acoes-topo { margin-bottom: 16px; }
@@ -42,7 +43,7 @@
 /* FORMULÁRIOS (create/edit): campos empilhados */
 .crud form .campo { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; max-width: 480px; }
 .crud label { font-size: 14px; font-weight: 500; }
-.crud input[type="text"], .crud input[type="email"], .crud input[type="number"], .crud input[type="date"], .crud select, .crud textarea {
+.crud input[type="text"], .crud input[type="tel"], .crud input[type="email"], .crud input[type="number"], .crud input[type="date"], .crud select, .crud textarea {
     padding: 8px 10px; border: 1px solid #3e3e3a; border-radius: 6px; background: #161615; color: inherit; font-size: 14px; font-family: inherit;
 }
 .crud input:focus, .crud select:focus, .crud textarea:focus { outline: none; border-color: #f53003; }
